@@ -1,0 +1,54 @@
+name: 'rookery'
+description: 'A pixel sea lion for your GitHub profile. It reacts to your activity, eats fish from visitors and hangs out with other sea lions.'
+author: 'Alexis Acuña'
+branding:
+  icon: 'anchor'
+  color: 'blue'
+
+inputs:
+  github-token:
+    description: 'Token used to read your activity and commit the scene. The default workflow token is enough.'
+    default: ${{ github.token }}
+  username:
+    description: 'Whose activity the sea lion follows. Defaults to the owner of the repository.'
+    default: ''
+  output-dir:
+    description: 'Folder where rookery.svg and state.json are written.'
+    default: 'rookery'
+  language:
+    description: 'Speech bubble language: all (cycles Guarani, English and Spanish), gn, en or es.'
+    default: 'all'
+  fur:
+    description: 'Fur color: brown, golden, dark or silver.'
+    default: 'brown'
+  fish:
+    description: 'Let visitors toss fish by opening an issue. Set to false to turn it off.'
+    default: 'true'
+  colony:
+    description: 'Join the colony and show other sea lions on your rock. Set to false to opt out.'
+    default: 'true'
+  colony-size:
+    description: 'How many neighbors to show (0 to 6).'
+    default: '6'
+  colony-url:
+    description: 'Where the colony list lives.'
+    default: 'https://raw.githubusercontent.com/AlexisAmit/rookery/main/colony.json'
+  mode:
+    description: 'Leave as auto. The rookery repo itself uses colony to rebuild the colony list.'
+    default: 'auto'
+  search-token:
+    description: 'Only for mode colony: token used for code search. Falls back to github-token.'
+    default: ''
+  dry-run:
+    description: 'Write the files into the workspace instead of committing them.'
+    default: 'false'
+
+outputs:
+  mood:
+    description: 'What the sea lion ended up doing.'
+  committed:
+    description: 'true when a new commit was made.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

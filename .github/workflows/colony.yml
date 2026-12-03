@@ -1,0 +1,22 @@
+# Rebuilds colony.json once a day: finds every profile that uses rookery through code search.
+name: colony
+
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  colony:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./
+        with:
+          mode: colony
+          # Optional. If code search refuses the default token, add a fine-grained
+          # personal access token with no extra permissions as this secret.
+          search-token: ${{ secrets.ROOKERY_SEARCH_TOKEN }}

@@ -1,0 +1,19 @@
+{
+  "name": "rookery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A pixel sea lion for your GitHub profile. It reacts to your activity, eats fish from visitors and hangs out with other sea lions.",
+  "author": "Alexis Acuña",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=cjs --legal-comments=none --outfile=dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "preview": "esbuild src/preview.ts --bundle --platform=node --target=node22 --format=cjs --outfile=.tmp/preview.js && node .tmp/preview.js",
+    "test": "esbuild test/run.ts --bundle --platform=node --target=node22 --format=cjs --outfile=.tmp/test.js && node .tmp/test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.9.0"
+  }
+}

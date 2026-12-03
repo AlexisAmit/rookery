@@ -1,0 +1,23 @@
+# Put this file in your profile repo (YOUR_USERNAME/YOUR_USERNAME) at .github/workflows/rookery.yml
+name: rookery
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # every 6 hours, change the minute if you like
+  issues:
+    types: [opened] # this is how visitors toss fish
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write # to commit rookery/rookery.svg and rookery/state.json
+  issues: write # to thank fish tossers and close their issues
+
+jobs:
+  sea-lion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: AlexisAmit/rookery@v1
+        # with:
+        #   fur: brown       # brown, golden, dark or silver
+        #   language: all    # all cycles Guaraní, English and Spanish. Or gn, en, es
+        #   colony: true     # set to false to stay off the colony
